@@ -1,0 +1,20 @@
+[
+  {
+    "time": "2026-12-01T11:23:53+09:00",
+    "command": [
+      "git",
+      "diff",
+      "--",
+      "index.html"
+    ],
+    "stdout": "diff --git a/index.html b/index.html\nindex 58edb01..1dcd8bf 100644\n--- a/index.html\n+++ b/index.html\n@@ -19,7 +19,7 @@\n <main>\n   <p class=\"eyebrow\">WEB SERVICE DESIGN / WEEK 13 / 한국어 분반</p>\n   <!-- 실습 6: 아래 h1의 v1만 v2로 바꾸고 저장하세요. -->\n-  <h1>Release v1 is online.</h1>\n+  <h1>Release v2 is online.</h1>\n   <p>내 HTML 파일이 Docker 이미지에 포함되고, 컨테이너 안의 Nginx가 이 페이지를 제공합니다.</p>\n   <hr>\n   <dl>\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:23:53+09:00",
+    "url": "http://127.0.0.1:18381/?step=6",
+    "status": 200,
+    "release": "v1"
+  }
+]

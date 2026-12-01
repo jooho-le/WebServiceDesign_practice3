@@ -1,0 +1,103 @@
+Web Service Design - Docker Lab / 01-build
+Recorded at: 2026-12-01T11:16:09+09:00
+실행 전 예상: FROM은 Nginx 기반 이미지를 지정하고 COPY는 빌드 시점 HTML을 복사한다. A는 v1 문구를 제공할 것으로 예상한다.
+Working directory: submission/ (Dockerfile and index.html)
+
+$ docker pull nginx:1.28-alpine
+1.28-alpine: Pulling from library/nginx
+0190f85b6566: Pulling fs layer
+39ba19c6a1e3: Pulling fs layer
+40b38cc61f0e: Pulling fs layer
+0c9e85b345e6: Pulling fs layer
+3d2c901b120a: Pulling fs layer
+004928619bd7: Pulling fs layer
+04e73639757d: Pulling fs layer
+d8ad8cd72600: Pulling fs layer
+914200c2c889: Download complete
+4f217a5abd74: Download complete
+0190f85b6566: Download complete
+39ba19c6a1e3: Download complete
+04e73639757d: Download complete
+40b38cc61f0e: Download complete
+0c9e85b345e6: Download complete
+3d2c901b120a: Download complete
+004928619bd7: Download complete
+d8ad8cd72600: Download complete
+d8ad8cd72600: Pull complete
+0190f85b6566: Pull complete
+39ba19c6a1e3: Pull complete
+04e73639757d: Pull complete
+0c9e85b345e6: Pull complete
+3d2c901b120a: Pull complete
+004928619bd7: Pull complete
+40b38cc61f0e: Pull complete
+Digest: sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+Status: Downloaded newer image for nginx:1.28-alpine
+docker.io/library/nginx:1.28-alpine
+[exit code: 0]
+
+$ docker build -t wsd13ko:v1 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 109B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/nginx:1.28-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 66B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.52kB done
+#4 DONE 0.0s
+
+#5 [1/2] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#5 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 done
+#5 extracting sha256:d8ad8cd72600f46cc068e16c39046ebc76526e41051f43a8c249884b200936c0 0.1s done
+#5 DONE 0.1s
+
+#5 [1/2] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+#5 extracting sha256:0190f85b656602c295783e3e0b93423890316e896a1bba05d1ab48da0e23bb43 0.0s done
+#5 extracting sha256:0c9e85b345e6064c61d3655ec4390c0d13d45d8becbd25c5a7ac3db8b4097cfd done
+#5 extracting sha256:3d2c901b120a3a0488cc5bf5b6c9f739a3fbaabbb8b0238fddc99fe40b5c1790 done
+#5 extracting sha256:39ba19c6a1e3b8a62dce91cb78eb6b4344fc81833da73cecbf0e34fa8c5d0e71 done
+#5 extracting sha256:004928619bd7ca6c2d3092673b3e08e40d8603df0a1d604a13228ff8f4c3a969 done
+#5 extracting sha256:04e73639757d2fe4a5fa6e1c03b2eaf6de521cfb97433e57fbca027d787d57f3 done
+#5 extracting sha256:40b38cc61f0ed9f05cc4513445f27d89576e409b87c570c10407be8f17811fcd
+#5 extracting sha256:40b38cc61f0ed9f05cc4513445f27d89576e409b87c570c10407be8f17811fcd 0.2s done
+#5 DONE 0.4s
+
+#6 [2/2] COPY index.html /usr/share/nginx/html/index.html
+#6 DONE 0.1s
+
+#7 exporting to image
+#7 exporting layers 0.0s done
+#7 exporting manifest sha256:b819cfe3ad0e62dfd05a5e7b642c4fdbe6be905f335f3dad2c9d79a10805b8b0 done
+#7 exporting config sha256:c6913090fe8b3320925d53e6f46ccba72fc99949498afcc7692723969c45a145 done
+#7 exporting attestation manifest sha256:c6de399febf0cdbccbf9354ae6f2dac2bc4ebf73bbd971222f3264728fbc7164 done
+#7 exporting manifest list sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9 done
+#7 naming to docker.io/library/wsd13ko:v1 done
+#7 unpacking to docker.io/library/wsd13ko:v1 done
+#7 DONE 0.1s
+[exit code: 0]
+
+$ docker image ls wsd13ko
+IMAGE        ID             DISK USAGE   CONTENT SIZE   EXTRA
+wsd13ko:v1   15f4180d5118       91.7MB         25.8MB
+[exit code: 0]
+
+$ docker run -d --name wsd13ko-a -p 127.0.0.1:18381:80 wsd13ko:v1
+121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a
+[exit code: 0]
+
+$ docker ps --filter name=wsd13ko-
+CONTAINER ID   IMAGE        COMMAND                  CREATED                  STATUS                  PORTS                     NAMES
+121768bcad86   wsd13ko:v1   "/docker-entrypoint.…"   Less than a second ago   Up Less than a second   127.0.0.1:18381->80/tcp   wsd13ko-a
+[exit code: 0]
+
+$ docker inspect --format '{{.Id}}' wsd13ko-a
+121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a
+[exit code: 0]

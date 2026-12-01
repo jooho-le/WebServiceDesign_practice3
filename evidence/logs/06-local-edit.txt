@@ -1,0 +1,24 @@
+Web Service Design - Docker Lab / 06-local-edit
+Recorded at: 2026-12-01T11:23:53+09:00
+실행 전 예상: 로컬 HTML만 v2로 바꾸어도 COPY로 만든 기존 A의 페이지는 v1을 유지할 것으로 예상한다.
+Working directory: submission/ (Dockerfile and index.html)
+Local edit: <h1>Release v1 is online.</h1> -> <h1>Release v2 is online.</h1>
+
+$ git diff -- index.html
+diff --git a/index.html b/index.html
+index 58edb01..1dcd8bf 100644
+--- a/index.html
++++ b/index.html
+@@ -19,7 +19,7 @@
+ <main>
+   <p class="eyebrow">WEB SERVICE DESIGN / WEEK 13 / 한국어 분반</p>
+   <!-- 실습 6: 아래 h1의 v1만 v2로 바꾸고 저장하세요. -->
+-  <h1>Release v1 is online.</h1>
++  <h1>Release v2 is online.</h1>
+   <p>내 HTML 파일이 Docker 이미지에 포함되고, 컨테이너 안의 Nginx가 이 페이지를 제공합니다.</p>
+   <hr>
+   <dl>
+[exit code: 0]
+
+HTTP GET http://127.0.0.1:18381/?step=6
+Status: 200; release: v1

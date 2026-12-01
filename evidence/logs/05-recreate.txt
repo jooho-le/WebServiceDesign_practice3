@@ -1,0 +1,28 @@
+Web Service Design - Docker Lab / 05-recreate
+Recorded at: 2026-12-01T11:23:15+09:00
+실행 전 예상: A를 삭제 후 같은 이름으로 만들면 ID가 바뀌고 /tmp/note.txt는 없을 것으로 예상한다.
+Working directory: submission/ (Dockerfile and index.html)
+
+$ docker stop wsd13ko-a
+wsd13ko-a
+[exit code: 0]
+
+$ docker rm wsd13ko-a
+wsd13ko-a
+[exit code: 0]
+
+$ docker run -d --name wsd13ko-a -p 127.0.0.1:18381:80 wsd13ko:v1
+d17d97ede6a2315139ede357be57808dc4059b7cec504f4030009b499437fa72
+[exit code: 0]
+
+$ docker inspect --format '{{.Id}}' wsd13ko-a
+d17d97ede6a2315139ede357be57808dc4059b7cec504f4030009b499437fa72
+[exit code: 0]
+
+$ docker exec wsd13ko-a cat /tmp/note.txt
+cat: can't open '/tmp/note.txt': No such file or directory
+[exit code: 1]
+
+$ docker inspect --format '{{.Name}} {{.Id}} {{.State.Status}}' wsd13ko-b
+/wsd13ko-b 113f81376c489a1c8820aaa1039122e267ab880c96a9c8178867ced9841ff241 running
+[exit code: 0]

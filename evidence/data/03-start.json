@@ -1,0 +1,39 @@
+[
+  {
+    "time": "2026-12-01T11:19:17+09:00",
+    "command": [
+      "docker",
+      "start",
+      "wsd13ko-a"
+    ],
+    "stdout": "wsd13ko-a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:19:17+09:00",
+    "command": [
+      "docker",
+      "ps",
+      "-a",
+      "--filter",
+      "name=wsd13ko-"
+    ],
+    "stdout": "CONTAINER ID   IMAGE        COMMAND                  CREATED         STATUS                  PORTS                     NAMES\n121768bcad86   wsd13ko:v1   \"/docker-entrypoint.…\"   3 minutes ago   Up Less than a second   127.0.0.1:18381->80/tcp   wsd13ko-a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:19:17+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Id}} {{.State.Status}}",
+      "wsd13ko-a"
+    ],
+    "stdout": "121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a running\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

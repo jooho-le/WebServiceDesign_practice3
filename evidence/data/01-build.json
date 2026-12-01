@@ -1,0 +1,79 @@
+[
+  {
+    "time": "2026-12-01T11:16:15+09:00",
+    "command": [
+      "docker",
+      "pull",
+      "nginx:1.28-alpine"
+    ],
+    "stdout": "1.28-alpine: Pulling from library/nginx\n0190f85b6566: Pulling fs layer\n39ba19c6a1e3: Pulling fs layer\n40b38cc61f0e: Pulling fs layer\n0c9e85b345e6: Pulling fs layer\n3d2c901b120a: Pulling fs layer\n004928619bd7: Pulling fs layer\n04e73639757d: Pulling fs layer\nd8ad8cd72600: Pulling fs layer\n914200c2c889: Download complete\n4f217a5abd74: Download complete\n0190f85b6566: Download complete\n39ba19c6a1e3: Download complete\n04e73639757d: Download complete\n40b38cc61f0e: Download complete\n0c9e85b345e6: Download complete\n3d2c901b120a: Download complete\n004928619bd7: Download complete\nd8ad8cd72600: Download complete\nd8ad8cd72600: Pull complete\n0190f85b6566: Pull complete\n39ba19c6a1e3: Pull complete\n04e73639757d: Pull complete\n0c9e85b345e6: Pull complete\n3d2c901b120a: Pull complete\n004928619bd7: Pull complete\n40b38cc61f0e: Pull complete\nDigest: sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236\nStatus: Downloaded newer image for nginx:1.28-alpine\ndocker.io/library/nginx:1.28-alpine\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:16:16+09:00",
+    "command": [
+      "docker",
+      "build",
+      "-t",
+      "wsd13ko:v1",
+      "."
+    ],
+    "stdout": "",
+    "stderr": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 109B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/nginx:1.28-alpine\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 66B done\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 1.52kB done\n#4 DONE 0.0s\n\n#5 [1/2] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236\n#5 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 done\n#5 extracting sha256:d8ad8cd72600f46cc068e16c39046ebc76526e41051f43a8c249884b200936c0 0.1s done\n#5 DONE 0.1s\n\n#5 [1/2] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236\n#5 extracting sha256:0190f85b656602c295783e3e0b93423890316e896a1bba05d1ab48da0e23bb43 0.0s done\n#5 extracting sha256:0c9e85b345e6064c61d3655ec4390c0d13d45d8becbd25c5a7ac3db8b4097cfd done\n#5 extracting sha256:3d2c901b120a3a0488cc5bf5b6c9f739a3fbaabbb8b0238fddc99fe40b5c1790 done\n#5 extracting sha256:39ba19c6a1e3b8a62dce91cb78eb6b4344fc81833da73cecbf0e34fa8c5d0e71 done\n#5 extracting sha256:004928619bd7ca6c2d3092673b3e08e40d8603df0a1d604a13228ff8f4c3a969 done\n#5 extracting sha256:04e73639757d2fe4a5fa6e1c03b2eaf6de521cfb97433e57fbca027d787d57f3 done\n#5 extracting sha256:40b38cc61f0ed9f05cc4513445f27d89576e409b87c570c10407be8f17811fcd\n#5 extracting sha256:40b38cc61f0ed9f05cc4513445f27d89576e409b87c570c10407be8f17811fcd 0.2s done\n#5 DONE 0.4s\n\n#6 [2/2] COPY index.html /usr/share/nginx/html/index.html\n#6 DONE 0.1s\n\n#7 exporting to image\n#7 exporting layers 0.0s done\n#7 exporting manifest sha256:b819cfe3ad0e62dfd05a5e7b642c4fdbe6be905f335f3dad2c9d79a10805b8b0 done\n#7 exporting config sha256:c6913090fe8b3320925d53e6f46ccba72fc99949498afcc7692723969c45a145 done\n#7 exporting attestation manifest sha256:c6de399febf0cdbccbf9354ae6f2dac2bc4ebf73bbd971222f3264728fbc7164 done\n#7 exporting manifest list sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9 done\n#7 naming to docker.io/library/wsd13ko:v1 done\n#7 unpacking to docker.io/library/wsd13ko:v1 done\n#7 DONE 0.1s\n",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:16:16+09:00",
+    "command": [
+      "docker",
+      "image",
+      "ls",
+      "wsd13ko"
+    ],
+    "stdout": "IMAGE        ID             DISK USAGE   CONTENT SIZE   EXTRA\nwsd13ko:v1   15f4180d5118       91.7MB         25.8MB        \n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:16:16+09:00",
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "wsd13ko-a",
+      "-p",
+      "127.0.0.1:18381:80",
+      "wsd13ko:v1"
+    ],
+    "stdout": "121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:16:16+09:00",
+    "command": [
+      "docker",
+      "ps",
+      "--filter",
+      "name=wsd13ko-"
+    ],
+    "stdout": "CONTAINER ID   IMAGE        COMMAND                  CREATED                  STATUS                  PORTS                     NAMES\n121768bcad86   wsd13ko:v1   \"/docker-entrypoint.…\"   Less than a second ago   Up Less than a second   127.0.0.1:18381->80/tcp   wsd13ko-a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:16:16+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Id}}",
+      "wsd13ko-a"
+    ],
+    "stdout": "121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

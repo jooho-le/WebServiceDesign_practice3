@@ -1,0 +1,33 @@
+Web Service Design - Docker Lab / 04-isolation
+Recorded at: 2026-12-01T11:20:18+09:00
+실행 전 예상: A와 B의 컨테이너 ID는 다르고 이미지 ID는 같다. A의 파일은 B에 없을 것으로 예상한다.
+Working directory: submission/ (Dockerfile and index.html)
+
+$ docker run -d --name wsd13ko-b -p 127.0.0.1:18382:80 wsd13ko:v1
+113f81376c489a1c8820aaa1039122e267ab880c96a9c8178867ced9841ff241
+[exit code: 0]
+
+$ docker inspect --format '{{.Name}} {{.Id}} {{.Image}}' wsd13ko-a wsd13ko-b
+/wsd13ko-a 121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9
+/wsd13ko-b 113f81376c489a1c8820aaa1039122e267ab880c96a9c8178867ced9841ff241 sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9
+[exit code: 0]
+
+$ docker port wsd13ko-b
+80/tcp -> 127.0.0.1:18382
+[exit code: 0]
+
+$ docker exec wsd13ko-a sh -c 'echo made-in-A > /tmp/note.txt'
+[exit code: 0]
+
+$ docker exec wsd13ko-a cat /tmp/note.txt
+made-in-A
+[exit code: 0]
+
+$ docker exec wsd13ko-b cat /tmp/note.txt
+cat: can't open '/tmp/note.txt': No such file or directory
+[exit code: 1]
+
+$ docker inspect --format '{{.Name}} mounts={{json .Mounts}}' wsd13ko-a wsd13ko-b
+/wsd13ko-a mounts=[]
+/wsd13ko-b mounts=[]
+[exit code: 0]

@@ -1,0 +1,91 @@
+[
+  {
+    "time": "2026-12-01T11:25:15+09:00",
+    "command": [
+      "docker",
+      "build",
+      "-t",
+      "wsd13ko:v2",
+      "."
+    ],
+    "stdout": "",
+    "stderr": "#0 building with \"desktop-linux\" instance using docker driver\n\n#1 [internal] load build definition from Dockerfile\n#1 transferring dockerfile: 109B done\n#1 DONE 0.0s\n\n#2 [internal] load metadata for docker.io/library/nginx:1.28-alpine\n#2 DONE 0.0s\n\n#3 [internal] load .dockerignore\n#3 transferring context: 66B done\n#3 DONE 0.0s\n\n#4 [internal] load build context\n#4 transferring context: 1.52kB done\n#4 DONE 0.0s\n\n#5 [1/2] FROM docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236\n#5 resolve docker.io/library/nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 done\n#5 CACHED\n\n#6 [2/2] COPY index.html /usr/share/nginx/html/index.html\n#6 DONE 0.0s\n\n#7 exporting to image\n#7 exporting layers 0.0s done\n#7 exporting manifest sha256:52b14c3bc7b294c9a4e97d13425e8679ea4bcf7abf565fdcb6704ccfda82a0fe done\n#7 exporting config sha256:a65bbe21eff04c0320f88de599807e49f655bbb41f26e5818025f9400c2fc409 done\n#7 exporting attestation manifest sha256:d08f76b94510d8eb8f69623055ccc23db91c7d4fe17a99097cdb26ff8c8b13bd done\n#7 exporting manifest list sha256:86916bbe3160b70183d9a232b6ddf74509190242a0b8ce0e29ee5cee238161af done\n#7 naming to docker.io/library/wsd13ko:v2 done\n#7 unpacking to docker.io/library/wsd13ko:v2 done\n#7 DONE 0.0s\n",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:25:15+09:00",
+    "url": "http://127.0.0.1:18381/?after=v2-build",
+    "status": 200,
+    "release": "v1"
+  },
+  {
+    "time": "2026-12-01T11:25:15+09:00",
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "wsd13ko-v2",
+      "-p",
+      "127.0.0.1:18383:80",
+      "wsd13ko:v2"
+    ],
+    "stdout": "7499ff31a9f633777c9dc474228a7b7dd9dafe76b6a90da3c9b64a1ffff2e19f\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:25:15+09:00",
+    "command": [
+      "docker",
+      "image",
+      "ls",
+      "wsd13ko"
+    ],
+    "stdout": "IMAGE        ID             DISK USAGE   CONTENT SIZE   EXTRA\nwsd13ko:v1   15f4180d5118       91.7MB         25.8MB   U    \nwsd13ko:v2   86916bbe3160       91.7MB         25.8MB   U    \n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:25:16+09:00",
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{{.RepoTags}} {{.Id}}",
+      "wsd13ko:v1",
+      "wsd13ko:v2"
+    ],
+    "stdout": "[wsd13ko:v1] sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9\n[wsd13ko:v2] sha256:86916bbe3160b70183d9a232b6ddf74509190242a0b8ce0e29ee5cee238161af\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:25:16+09:00",
+    "command": [
+      "docker",
+      "ps",
+      "--filter",
+      "name=wsd13ko-"
+    ],
+    "stdout": "CONTAINER ID   IMAGE        COMMAND                  CREATED         STATUS                  PORTS                     NAMES\n7499ff31a9f6   wsd13ko:v2   \"/docker-entrypoint.…\"   1 second ago    Up Less than a second   127.0.0.1:18383->80/tcp   wsd13ko-v2\nd17d97ede6a2   wsd13ko:v1   \"/docker-entrypoint.…\"   2 minutes ago   Up 2 minutes            127.0.0.1:18381->80/tcp   wsd13ko-a\n113f81376c48   wsd13ko:v1   \"/docker-entrypoint.…\"   4 minutes ago   Up 4 minutes            127.0.0.1:18382->80/tcp   wsd13ko-b\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:25:16+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Name}} {{.Id}} {{.Image}}",
+      "wsd13ko-a",
+      "wsd13ko-b",
+      "wsd13ko-v2"
+    ],
+    "stdout": "/wsd13ko-a d17d97ede6a2315139ede357be57808dc4059b7cec504f4030009b499437fa72 sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9\n/wsd13ko-b 113f81376c489a1c8820aaa1039122e267ab880c96a9c8178867ced9841ff241 sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9\n/wsd13ko-v2 7499ff31a9f633777c9dc474228a7b7dd9dafe76b6a90da3c9b64a1ffff2e19f sha256:86916bbe3160b70183d9a232b6ddf74509190242a0b8ce0e29ee5cee238161af\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

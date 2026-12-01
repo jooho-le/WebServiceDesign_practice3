@@ -1,0 +1,57 @@
+[
+  {
+    "time": "2026-12-01T11:18:08+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Id}} {{.State.Status}}",
+      "wsd13ko-a"
+    ],
+    "stdout": "121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a running\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:18:11+09:00",
+    "command": [
+      "docker",
+      "stop",
+      "wsd13ko-a"
+    ],
+    "stdout": "wsd13ko-a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:18:11+09:00",
+    "command": [
+      "docker",
+      "ps",
+      "-a",
+      "--filter",
+      "name=wsd13ko-"
+    ],
+    "stdout": "CONTAINER ID   IMAGE        COMMAND                  CREATED              STATUS                                PORTS     NAMES\n121768bcad86   wsd13ko:v1   \"/docker-entrypoint.…\"   About a minute ago   Exited (137) Less than a second ago             wsd13ko-a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:18:11+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Id}} {{.State.Status}}",
+      "wsd13ko-a"
+    ],
+    "stdout": "121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a exited\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:18:11+09:00",
+    "url": "http://127.0.0.1:18381/?step=3",
+    "error": "<urlopen error [Errno 61] Connection refused>"
+  }
+]

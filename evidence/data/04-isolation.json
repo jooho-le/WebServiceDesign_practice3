@@ -1,0 +1,97 @@
+[
+  {
+    "time": "2026-12-01T11:20:18+09:00",
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "wsd13ko-b",
+      "-p",
+      "127.0.0.1:18382:80",
+      "wsd13ko:v1"
+    ],
+    "stdout": "113f81376c489a1c8820aaa1039122e267ab880c96a9c8178867ced9841ff241\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:20:18+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Name}} {{.Id}} {{.Image}}",
+      "wsd13ko-a",
+      "wsd13ko-b"
+    ],
+    "stdout": "/wsd13ko-a 121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9\n/wsd13ko-b 113f81376c489a1c8820aaa1039122e267ab880c96a9c8178867ced9841ff241 sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:20:18+09:00",
+    "command": [
+      "docker",
+      "port",
+      "wsd13ko-b"
+    ],
+    "stdout": "80/tcp -> 127.0.0.1:18382\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:20:19+09:00",
+    "command": [
+      "docker",
+      "exec",
+      "wsd13ko-a",
+      "sh",
+      "-c",
+      "echo made-in-A > /tmp/note.txt"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:20:19+09:00",
+    "command": [
+      "docker",
+      "exec",
+      "wsd13ko-a",
+      "cat",
+      "/tmp/note.txt"
+    ],
+    "stdout": "made-in-A\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:20:19+09:00",
+    "command": [
+      "docker",
+      "exec",
+      "wsd13ko-b",
+      "cat",
+      "/tmp/note.txt"
+    ],
+    "stdout": "",
+    "stderr": "cat: can't open '/tmp/note.txt': No such file or directory\n",
+    "exit_code": 1
+  },
+  {
+    "time": "2026-12-01T11:20:19+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Name}} mounts={{json .Mounts}}",
+      "wsd13ko-a",
+      "wsd13ko-b"
+    ],
+    "stdout": "/wsd13ko-a mounts=[]\n/wsd13ko-b mounts=[]\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

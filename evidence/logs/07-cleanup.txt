@@ -1,0 +1,57 @@
+Web Service Design - Docker Lab / 07-cleanup
+Recorded at: 2026-12-01T11:26:12+09:00
+실행 전 예상: 실습 컨테이너 3개와 태그 2개는 없어지고 로컬 파일과 nginx 기반 이미지는 남을 것으로 예상한다.
+Working directory: submission/ (Dockerfile and index.html)
+
+$ docker stop wsd13ko-a wsd13ko-b wsd13ko-v2
+wsd13ko-a
+wsd13ko-b
+wsd13ko-v2
+[exit code: 0]
+
+$ docker rm wsd13ko-a wsd13ko-b wsd13ko-v2
+wsd13ko-a
+wsd13ko-b
+wsd13ko-v2
+[exit code: 0]
+
+$ docker image rm wsd13ko:v1 wsd13ko:v2
+Untagged: wsd13ko:v1
+Deleted: sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9
+Untagged: wsd13ko:v2
+Deleted: sha256:86916bbe3160b70183d9a232b6ddf74509190242a0b8ce0e29ee5cee238161af
+[exit code: 0]
+
+$ docker ps -aq --filter name=wsd13ko-
+[exit code: 0]
+
+$ docker image ls -q wsd13ko
+[exit code: 0]
+
+$ docker ps -a --filter name=wsd13ko-
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+[exit code: 0]
+
+$ docker image ls wsd13ko
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
+[exit code: 0]
+
+$ docker image ls nginx:1.28-alpine
+IMAGE               ID             DISK USAGE   CONTENT SIZE   EXTRA
+nginx:1.28-alpine   a8b39bd9cf0f       92.5MB         26.7MB
+[exit code: 0]
+
+$ ls -la Dockerfile .dockerignore index.html README.md evidence
+-rw-r--r--@ 1 leejooho  staff    26 Nov 24 17:24 .dockerignore
+-rw-r--r--@ 1 leejooho  staff    72 Nov 24 17:24 Dockerfile
+-rw-r--r--@ 1 leejooho  staff   439 Dec  1 11:15 README.md
+-rw-r--r--@ 1 leejooho  staff  1484 Dec  1 11:23 index.html
+
+evidence:
+total 0
+drwxr-xr-x@  5 leejooho  staff  160 Dec  1 11:26 .
+drwxr-xr-x@  9 leejooho  staff  288 Dec  1 11:26 ..
+drwxr-xr-x@ 12 leejooho  staff  384 Dec  1 11:25 data
+drwxr-xr-x@ 13 leejooho  staff  416 Dec  1 11:26 logs
+drwxr-xr-x@ 17 leejooho  staff  544 Dec  1 11:26 screenshots
+[exit code: 0]

@@ -1,0 +1,24 @@
+Web Service Design - Docker Lab / 05-restart
+Recorded at: 2026-12-01T11:20:59+09:00
+실행 전 예상: A를 재시작해도 같은 컨테이너 ID와 made-in-A 파일 내용이 유지될 것으로 예상한다.
+Working directory: submission/ (Dockerfile and index.html)
+
+$ docker inspect --format '{{.Id}}' wsd13ko-a
+121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a
+[exit code: 0]
+
+$ docker exec wsd13ko-a cat /tmp/note.txt
+made-in-A
+[exit code: 0]
+
+$ docker restart wsd13ko-a
+wsd13ko-a
+[exit code: 0]
+
+$ docker inspect --format '{{.Id}}' wsd13ko-a
+121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a
+[exit code: 0]
+
+$ docker exec wsd13ko-a cat /tmp/note.txt
+made-in-A
+[exit code: 0]

@@ -1,0 +1,79 @@
+[
+  {
+    "time": "2026-12-01T11:23:15+09:00",
+    "command": [
+      "docker",
+      "stop",
+      "wsd13ko-a"
+    ],
+    "stdout": "wsd13ko-a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:23:15+09:00",
+    "command": [
+      "docker",
+      "rm",
+      "wsd13ko-a"
+    ],
+    "stdout": "wsd13ko-a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:23:15+09:00",
+    "command": [
+      "docker",
+      "run",
+      "-d",
+      "--name",
+      "wsd13ko-a",
+      "-p",
+      "127.0.0.1:18381:80",
+      "wsd13ko:v1"
+    ],
+    "stdout": "d17d97ede6a2315139ede357be57808dc4059b7cec504f4030009b499437fa72\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:23:15+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Id}}",
+      "wsd13ko-a"
+    ],
+    "stdout": "d17d97ede6a2315139ede357be57808dc4059b7cec504f4030009b499437fa72\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:23:15+09:00",
+    "command": [
+      "docker",
+      "exec",
+      "wsd13ko-a",
+      "cat",
+      "/tmp/note.txt"
+    ],
+    "stdout": "",
+    "stderr": "cat: can't open '/tmp/note.txt': No such file or directory\n",
+    "exit_code": 1
+  },
+  {
+    "time": "2026-12-01T11:23:16+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Name}} {{.Id}} {{.State.Status}}",
+      "wsd13ko-b"
+    ],
+    "stdout": "/wsd13ko-b 113f81376c489a1c8820aaa1039122e267ab880c96a9c8178867ced9841ff241 running\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

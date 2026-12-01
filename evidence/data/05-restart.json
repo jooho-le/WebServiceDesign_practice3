@@ -1,0 +1,65 @@
+[
+  {
+    "time": "2026-12-01T11:20:59+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Id}}",
+      "wsd13ko-a"
+    ],
+    "stdout": "121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:21:00+09:00",
+    "command": [
+      "docker",
+      "exec",
+      "wsd13ko-a",
+      "cat",
+      "/tmp/note.txt"
+    ],
+    "stdout": "made-in-A\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:21:00+09:00",
+    "command": [
+      "docker",
+      "restart",
+      "wsd13ko-a"
+    ],
+    "stdout": "wsd13ko-a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:21:00+09:00",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.Id}}",
+      "wsd13ko-a"
+    ],
+    "stdout": "121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "time": "2026-12-01T11:21:00+09:00",
+    "command": [
+      "docker",
+      "exec",
+      "wsd13ko-a",
+      "cat",
+      "/tmp/note.txt"
+    ],
+    "stdout": "made-in-A\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

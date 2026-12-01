@@ -1,0 +1,61 @@
+Web Service Design - Docker Lab / 00-environment
+Recorded at: 2026-12-01T11:15:58+09:00
+실행 전 예상: Docker Client/Server가 모두 표시되고 기존 wsd13ko 자원과 호스트 포트 충돌이 없을 것으로 예상한다.
+Working directory: submission/ (Dockerfile and index.html)
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6
+BuildVersion:		25G72
+[exit code: 0]
+
+$ uname -m
+arm64
+[exit code: 0]
+
+$ docker version
+Client:
+ Version:           29.9.3
+ API version:       1.56
+ Go version:        go1.26.10
+ Git commit:        5457199
+ Built:             Tue Nov  3 21:41:57 2026
+ OS/Arch:           darwin/arm64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.99.0 (245822)
+ Engine:
+  Version:          29.9.3
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.26.10
+  Git commit:       70efc0e
+  Built:            Tue Nov  3 21:41:25 2026
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.2
+  GitCommit:        v1.5.2-0-g29dd3dc2
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+[exit code: 0]
+
+$ docker ps -a --filter name=wsd13ko-
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+[exit code: 0]
+
+$ docker image ls wsd13ko
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
+[exit code: 0]
+
+$ lsof -nP -iTCP:18381 -iTCP:18382 -iTCP:18383 -sTCP:LISTEN
+[exit code: 1]
+
+$ ls -la Dockerfile .dockerignore index.html
+-rw-r--r--@ 1 leejooho  staff    26 Nov 24 17:24 .dockerignore
+-rw-r--r--@ 1 leejooho  staff    72 Nov 24 17:24 Dockerfile
+-rw-r--r--@ 1 leejooho  staff  1484 Nov 24 23:57 index.html
+[exit code: 0]

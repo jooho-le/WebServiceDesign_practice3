@@ -1,0 +1,24 @@
+Web Service Design - Docker Lab / 03-stop
+Recorded at: 2026-12-01T11:18:08+09:00
+실행 전 예상: A를 중지하면 ID는 유지되고 상태는 exited가 되며 새로운 HTTP 요청은 실패할 것으로 예상한다.
+Working directory: submission/ (Dockerfile and index.html)
+
+$ docker inspect --format '{{.Id}} {{.State.Status}}' wsd13ko-a
+121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a running
+[exit code: 0]
+
+$ docker stop wsd13ko-a
+wsd13ko-a
+[exit code: 0]
+
+$ docker ps -a --filter name=wsd13ko-
+CONTAINER ID   IMAGE        COMMAND                  CREATED              STATUS                                PORTS     NAMES
+121768bcad86   wsd13ko:v1   "/docker-entrypoint.…"   About a minute ago   Exited (137) Less than a second ago             wsd13ko-a
+[exit code: 0]
+
+$ docker inspect --format '{{.Id}} {{.State.Status}}' wsd13ko-a
+121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a exited
+[exit code: 0]
+
+HTTP GET http://127.0.0.1:18381/?step=3
+Connection failed: <urlopen error [Errno 61] Connection refused>

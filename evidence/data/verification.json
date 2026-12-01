@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "v1_build_and_run": true,
+    "browser_requests_200_and_304": true,
+    "port_18381_to_80": true,
+    "stop_start_preserves_id": true,
+    "stop_rejects_new_request": true,
+    "same_image_different_containers": true,
+    "file_isolated_and_no_mounts": true,
+    "restart_preserves_id_and_file": true,
+    "recreate_changes_id_and_loses_file": true,
+    "local_edit_does_not_change_a": true,
+    "v2_build_does_not_change_a": true,
+    "only_h1_changed": true,
+    "cleanup_lists_empty": true,
+    "base_image_remains": true
+  },
+  "all_passed": true,
+  "container_ids": {
+    "initial_a": "121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a",
+    "b": "113f81376c489a1c8820aaa1039122e267ab880c96a9c8178867ced9841ff241",
+    "recreated_a": "d17d97ede6a2315139ede357be57808dc4059b7cec504f4030009b499437fa72",
+    "v2": "7499ff31a9f633777c9dc474228a7b7dd9dafe76b6a90da3c9b64a1ffff2e19f"
+  },
+  "image_ids": {
+    "v1": "sha256:15f4180d511851c897018149ec05e0089de05f9789fbac76755007801fc18ce9",
+    "v2": "sha256:86916bbe3160b70183d9a232b6ddf74509190242a0b8ce0e29ee5cee238161af"
+  }
+}

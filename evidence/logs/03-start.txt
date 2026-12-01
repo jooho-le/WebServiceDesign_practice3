@@ -1,0 +1,17 @@
+Web Service Design - Docker Lab / 03-start
+Recorded at: 2026-12-01T11:19:17+09:00
+실행 전 예상: 기존 A를 시작하면 ID가 유지되고 웹 요청에 다시 응답할 것으로 예상한다.
+Working directory: submission/ (Dockerfile and index.html)
+
+$ docker start wsd13ko-a
+wsd13ko-a
+[exit code: 0]
+
+$ docker ps -a --filter name=wsd13ko-
+CONTAINER ID   IMAGE        COMMAND                  CREATED         STATUS                  PORTS                     NAMES
+121768bcad86   wsd13ko:v1   "/docker-entrypoint.…"   3 minutes ago   Up Less than a second   127.0.0.1:18381->80/tcp   wsd13ko-a
+[exit code: 0]
+
+$ docker inspect --format '{{.Id}} {{.State.Status}}' wsd13ko-a
+121768bcad867a990edd5289267840f1dc9b8137ca388f375ffea62f8807690a running
+[exit code: 0]
