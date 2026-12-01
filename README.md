@@ -59,7 +59,7 @@ COPY index.html /usr/share/nginx/html/index.html
 
 ## 00부터 07까지 재현하기
 
-새로 복제한 저장소에서 처음부터 실험하는 절차입니다. 각 단계 전에 결과를 예상하고, 실제 출력과 캡처를 저장한 뒤 다음 단계로 이동합니다. 아래 명령은 실제 사용한 명령이며 ID·시각·이미지 크기는 환경에 따라 달라질 수 있습니다.
+새로 복제한 저장소에서 처음부터 실험하는 절차입니다. 빠른 실행과는 별도의 절차이므로 빠른 실행을 먼저 했다면 그때 만든 `wsd13ko-v2`의 증거를 저장하고 해당 컨테이너만 정리한 뒤 시작합니다. 각 단계 전에 결과를 예상하고, 실제 출력과 캡처를 저장한 뒤 다음 단계로 이동합니다. 아래 명령은 실제 사용한 명령이며 ID·시각·이미지 크기는 환경에 따라 달라질 수 있습니다.
 
 ### 00 준비
 
@@ -119,6 +119,11 @@ docker inspect --format '{{.Id}} {{.State.Status}}' wsd13ko-a
 docker stop wsd13ko-a
 docker ps -a --filter name=wsd13ko-
 docker inspect --format '{{.Id}} {{.State.Status}}' wsd13ko-a
+```
+
+이 상태에서 http://127.0.0.1:18381/?step=3 으로 접속해 실패 화면과 상태·ID를 저장합니다. 그 뒤 아래 명령으로 다시 시작하고 같은 주소를 새로고침합니다.
+
+```sh
 docker start wsd13ko-a
 docker ps -a --filter name=wsd13ko-
 docker inspect --format '{{.Id}} {{.State.Status}}' wsd13ko-a
@@ -160,6 +165,11 @@ docker exec wsd13ko-a cat /tmp/note.txt
 docker restart wsd13ko-a
 docker inspect --format '{{.Id}}' wsd13ko-a
 docker exec wsd13ko-a cat /tmp/note.txt
+```
+
+재시작 전후의 ID·파일 결과와 캡처를 먼저 저장합니다. 그 다음 아래 명령으로 삭제 후 재생성을 비교합니다.
+
+```sh
 docker stop wsd13ko-a
 docker rm wsd13ko-a
 docker run -d --name wsd13ko-a -p 127.0.0.1:18381:80 wsd13ko:v1
