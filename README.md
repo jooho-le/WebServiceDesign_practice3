@@ -238,7 +238,7 @@ docker image ls nginx:1.28-alpine
 
 처음 Docker Server 연결이 실패해 Docker Desktop을 시작하고 Client와 Server가 모두 표시되는지 재확인했습니다. 304는 브라우저 캐시 재사용, favicon.ico의 404는 예제에 아이콘 파일이 없기 때문이며 본문 요청과 구분했습니다. B·재생성 A의 파일 부재는 정상 실험 결과입니다.
 
-OpenAI Codex가 과제 분석, 실행 전 예상 정리, 로컬 Docker 명령 자동 실행, 브라우저 확인·캡처, 결과 해석, 보고서·README 작성을 도왔습니다. 실제 로컬 Docker Engine에서 수행한 ID·파일·HTTP 응답·정리 결과를 원본 출력과 대조했습니다. 명령 출력 화면은 원본 로그의 관련 부분을 브라우저에서 표시한 캡처입니다. [원본 데이터 검증 결과](evidence/data/verification.json)에서 14개 확인 항목을 볼 수 있습니다.
+OpenAI Codex를 Docker 개념·명령어 확인, 로컬 실습 자동 실행·화면 캡처·결과 검토, 보고서·README 정리에 활용했습니다. 저장소 주소·제출 정보와 보고서 수정 방향은 직접 정했습니다. 실습 기록은 실제 실행 로그·화면을 근거로 정리했으며, 명령 출력 화면의 TXT·JSON 원본도 함께 보관했습니다. [원본 데이터 검증 결과](evidence/data/verification.json)에서 14개 확인 항목을 볼 수 있습니다.
 
 ## 참고 자료
 
